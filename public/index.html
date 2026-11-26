@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>LocalCall — call + file drop</title>
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand"><span class="mark" aria-hidden="true"></span>LocalCall</div>
+    <div class="room-chip" id="roomChip" hidden>
+      <span>room</span><b id="roomCode">—</b>
+      <button id="copyRoom" class="icon-btn" title="Copy room code" aria-label="Copy room code">copy</button>
+    </div>
+    <div class="status" id="status" title="Connection state">
+      <span class="dot" id="statusDot"></span><span id="statusText">not connected</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage" id="stage">
+      <video id="remoteVideo" autoplay playsinline></video>
+      <div class="stage-empty" id="stageEmpty">
+        <p class="big">Waiting for the other person</p>
+        <p class="small">Share the room code. Media and files travel straight between the two browsers.</p>
+      </div>
+      <div class="banner" id="mediaBanner" hidden>
+        <strong id="bannerTitle">Camera unavailable</strong>
+        <p id="bannerText"></p>
+        <code id="bannerCode" hidden></code>
+        <div class="banner-actions">
+          <button id="bannerReload" class="ghost small" type="button">Reload page</button>
+        </div>
+      </div>
+
+      <video id="localVideo" autoplay playsinline muted></video>
+
+      <div class="controls">
+        <button id="micBtn" class="ctrl" title="Mute microphone">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z"/><path d="M19 11a7 7 0 0 1-14 0"/><path d="M12 18v3"/></svg><span class="lbl">Mic</span>
+        </button>
+        <button id="camBtn" class="ctrl" title="Turn camera off">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 11l6-4v10l-6-4z"/></svg><span class="lbl">Camera</span>
+        </button>
+        <button id="leaveBtn" class="ctrl danger" title="Leave the room">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg><span class="lbl">Leave</span>
+        </button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="panel">
+        <h2>Files</h2>
+        <div id="dropZone" class="drop" tabindex="0" role="button" aria-label="Drop files here or click to choose">
+          <strong>Drop files here</strong>
+          <span>or click to choose · sent directly to the other person</span>
+        </div>
+        <input type="file" id="fileInput" multiple hidden>
+        <ul id="transfers" class="transfers"></ul>
+      </section>
+
+      <section class="panel grow">
+        <h2>Chat</h2>
+        <div id="chatLog" class="chat" aria-live="polite"></div>
+        <form id="chatForm" class="chat-form" autocomplete="off">
+          <input id="chatInput" placeholder="Message…" maxlength="2000" aria-label="Message">
+          <button type="submit" class="send">Send</button>
+        </form>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="build">build 1.1 · <span id="buildTime">2026-11-26</span> · runs entirely on your own machine</footer>
+
+  <div class="join" id="joinScreen">
+    <div class="join-card">
+      <h1>Call and send files, peer to peer</h1>
+      <p class="lede">Two people, one room code. The video and the files go straight between the browsers — the small server here only introduces them.</p>
+
+      <label for="roomInput">Room code</label>
+      <div class="row">
+        <input id="roomInput" maxlength="12" placeholder="e.g. K7M2QP" autocapitalize="characters" spellcheck="false" aria-label="Room code">
+        <button id="newRoom" class="ghost" type="button">New</button>
+      </div>
+      <button id="joinBtn" class="primary" type="button">Join room</button>
+      <p class="fine" id="joinNote"></p>
+      <p class="fine" id="secureNote" hidden></p>
+    </div>
+  </div>
+</div>
+<script src="app.js?v=2"></script>
+</body>
+</html>
